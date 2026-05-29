@@ -1,6 +1,7 @@
 {
   "name": "movielibrary",
   "version": "1.0.0",
+  "description": "MovieLibrary web application",
   "main": "server/server.js",
   "scripts": {
     "start": "node server/server.js",
@@ -19,6 +20,6 @@
   "devDependencies": {
     "jest": "^29.7.0",
     "nodemon": "^3.0.2",
-    "supertest": "^6.3.3"
+    "supertest": "^6.3.4"
   }
 }

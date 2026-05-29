@@ -9,7 +9,6 @@ async function loadMovies() {
 
 function displayMovies(movies) {
     const container = document.getElementById('movies');
-
     container.innerHTML = '';
 
     movies.forEach(movie => {
@@ -18,7 +17,6 @@ function displayMovies(movies) {
 
         card.innerHTML = `
             <img src="${movie.poster_url}" alt="poster">
-
             <div class="card-content">
                 <h3>${movie.title}</h3>
                 <p><strong>Genre:</strong> ${movie.genre}</p>
@@ -31,11 +29,13 @@ function displayMovies(movies) {
     });
 }
 
-document.getElementById('searchBtn').addEventListener('click', async () => {
+
+async function searchMovies() {
     const phrase = document
         .getElementById('searchInput')
         .value
-        .toLowerCase();
+        .toLowerCase()
+        .trim();
 
     const response = await fetch(API_URL);
     const movies = await response.json();
@@ -45,6 +45,16 @@ document.getElementById('searchBtn').addEventListener('click', async () => {
     );
 
     displayMovies(filtered);
+}
+
+
+document.getElementById('searchBtn').addEventListener('click', searchMovies);
+
+
+document.getElementById('searchInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        searchMovies();
+    }
 });
 
 loadMovies();

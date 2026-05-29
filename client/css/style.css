@@ -10,7 +10,7 @@ body {
     color: white;
 }
 
-/* NAVBAR */
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -43,13 +43,13 @@ body {
     transform: scale(1.05);
 }
 
-/* HERO */
+
 .hero {
     text-align: center;
     padding: 60px 20px;
 }
 
-/* SEARCH */
+
 .search-section {
     display: flex;
     justify-content: center;
@@ -70,7 +70,7 @@ body {
     cursor: pointer;
 }
 
-/* MOVIES */
+
 #movies {
     display: flex;
     flex-wrap: wrap;
@@ -97,7 +97,7 @@ body {
     object-fit: cover;
 }
 
-/* FOOTER */
+
 .footer {
     margin-top: 40px;
     padding: 20px;
@@ -107,7 +107,7 @@ body {
     border-top: 1px solid #333;
 }
 
-/* AUTH + ADMIN (NOWE - WYŚRODKOWANIE FORMULARZY) */
+
 .auth-container,
 .admin-container {
     width: 350px;
@@ -150,4 +150,88 @@ body {
 .auth-container button:hover,
 .admin-container button:hover {
     background: darkred;
+}
+
+/* ===== RESPONSYWNOŚĆ (SUBTELNA) ===== */
+
+@media (max-width: 900px) {
+    #movies {
+        justify-content: center;
+    }
+
+    .card {
+        width: 220px;
+    }
+
+    .search-section input {
+        width: 220px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .search-section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .search-section input {
+        width: 90%;
+    }
+
+    .search-section button {
+        width: 90%;
+    }
+
+    #movies {
+        justify-content: center;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .navbar h1 {
+        font-size: 18px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+
+    .card img {
+        height: 250px;
+    }
+}
+
+
+body {
+    animation: pageFade 0.4s ease-in-out;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

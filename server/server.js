@@ -33,7 +33,7 @@ app.use('/api/movies', movieRoutes);
 app.use('/api/reviews', reviewRoutes);
 
 app.get('/', (req, res) => {
-    res.send('MovieHub API działa');
+    res.send('MovieLibrary API działa');
 });
 
 app.get('/debug-session', (req, res) => {
@@ -45,8 +45,11 @@ app.get('/debug-session', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
-
 module.exports = app;
+
+
+if (process.env.NODE_ENV !== 'test') {
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+}
