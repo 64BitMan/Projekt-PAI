@@ -1,4 +1,4 @@
-const MOVIE_API = 'http://localhost:5000/api/movies';
+const MOVIE_API = 'http://127.0.0.1:5000/api/movies';
 
 const movieForm = document.getElementById('movieForm');
 
@@ -16,6 +16,7 @@ if (movieForm) {
 
         const response = await fetch(MOVIE_API, {
             method: 'POST',
+            credentials: 'include', 
             headers: {
                 'Content-Type': 'application/json'
             },

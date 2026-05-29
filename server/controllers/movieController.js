@@ -13,6 +13,7 @@ exports.getMovies = (req, res) => {
     });
 };
 
+
 exports.addMovie = (req, res) => {
     const { title, description, genre, release_year, poster_url } = req.body;
 

@@ -1,9 +1,13 @@
-const API_URL = 'http://localhost:5000/api/movies';
+const API_URL = 'http://127.0.0.1:5000/api/movies';
 
 async function loadMovies() {
     const response = await fetch(API_URL);
     const movies = await response.json();
 
+    displayMovies(movies);
+}
+
+function displayMovies(movies) {
     const container = document.getElementById('movies');
 
     container.innerHTML = '';
@@ -26,5 +30,21 @@ async function loadMovies() {
         container.appendChild(card);
     });
 }
+
+document.getElementById('searchBtn').addEventListener('click', async () => {
+    const phrase = document
+        .getElementById('searchInput')
+        .value
+        .toLowerCase();
+
+    const response = await fetch(API_URL);
+    const movies = await response.json();
+
+    const filtered = movies.filter(movie =>
+        movie.title.toLowerCase().includes(phrase)
+    );
+
+    displayMovies(filtered);
+});
 
 loadMovies();

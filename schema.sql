@@ -1,5 +1,5 @@
-CREATE DATABASE moviehub;
-USE moviehub;
+CREATE DATABASE movielibrary;
+USE movielibrary;
 
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
